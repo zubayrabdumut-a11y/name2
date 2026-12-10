@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISH TOP | ORZUYINGDAGI ISHNI BUGUN TOP!</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf.js for real PDF CV generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primaryBlue: '#2563EB',
+            primaryHover: '#1D4ED8',
+            darkNavy: '#101828',
+            surfaceLight: '#F5F7FB',
+            accentGreen: '#16A34A',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =================================================================
+       1. CUSTOM CSS STYLES (style.css)
+    ================================================================= */
+    :root {
+      --bg-main: #F5F7FB;
+      --bg-card: #FFFFFF;
+      --text-main: #101828;
+      --border-subtle: #E2E8F0;
+    }
+
+    html.dark {
+      --bg-main: #0B1120;
+      --bg-card: #111827;
+      --text-main: #F8FAFC;
+      --border-subtle: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::selection {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+
+    /* SaaS Gradient & Card Elevation */
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(22, 163, 74, 0.10) 0%, transparent 45%);
+    }
+
+    html.dark .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(22, 163, 74, 0.14) 0%, transparent 45%);
+    }
+
+    .saas-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .saas-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 35px -12px rgba(16, 24, 40, 0.12);
+      border-color: #2563EB;
+    }
+    html.dark .saas-card:hover {
+      box-shadow: 0 18px 35px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Modals & Drawers */
+    .overlay-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .overlay-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-panel {
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .overlay-backdrop.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .overlay-backdrop.active .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Print optimization for CV fallback */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-a4-preview, #cv-a4-preview * {
+        visibility: visible;
+      }
+      #cv-a4-preview {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surfaceLight text-darkNavy dark:bg-[#0B1120] dark:text-slate-100">
+
+  <!-- =================================================================
+       1. TOP DEMO TRANSPARENCY BAR & STICKY SAAS NAVBAR
+  ================================================================= -->
+  <div class="bg-darkNavy text-white text-[11px] sm:text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-primaryBlue font-bold uppercase tracking-wider text-[10px]">DEMO PLATFORM</span>
+        <span class="text-slate-300">Barcha vakansiyalar, kompaniyalar va kabinet ma'lumotlari frontend demo rejimida ishlaydi (LocalStorage).</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-300">
+        <span>Backend API: <code class="text-emerald-400">REST v1 Ready</code></span>
+        <span>Toshkent, O‘zbekiston</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primaryBlue to-blue-700 flex items-center justify-center text-white shadow-md shadow-primaryBlue/25 group-hover:scale-105 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-xl font-extrabold tracking-tight text-darkNavy dark:text-white leading-none block">
+            ISH <span class="text-primaryBlue">TOP</span>
+          </span>
+          <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block mt-0.5">ORZUYINGDAGI ISHNI BUGUN TOP!</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="#home" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition">Bosh sahifa</a>
+        <a href="#jobs-section" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition">Ishlar</a>
+        <a href="#companies-section" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition">Kompaniyalar</a>
+        <a href="#cv-builder-section" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition">CV yaratish</a>
+        <a href="#about-section" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition">Biz haqimizda</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Dark/Light Theme Toggle -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition" title="Dark / Light rejim">
+          <svg id="theme-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="theme-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- Notifications Bell -->
+        <div class="relative">
+          <button id="notif-btn" class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition" title="Bildirishnomalar">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primaryBlue text-white text-[10px] font-bold flex items-center justify-center">2</span>
+          </button>
+          <!-- Notifications Dropdown -->
+          <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 z-50">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-bold uppercase text-darkNavy dark:text-white">Bildirishnomalar</span>
+              <button id="clear-notifs-btn" class="text-[11px] font-semibold text-primaryBlue hover:underline">Tozalash</button>
+            </div>
+            <div id="notif-list" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Compare Jobs Button -->
+        <button id="open-compare-btn" class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-primaryBlue transition" title="Ishlarni solishtirish">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          <span id="compare-count-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-accentGreen text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Role Workspaces (User / Employer / Admin) -->
+        <button onclick="openWorkspaceModal('user')" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-primaryBlue text-xs font-bold hover:bg-blue-100 transition">
+          <span>Kabinet</span>
+        </button>
+
+        <button onclick="openWorkspaceModal('employer')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-darkNavy dark:text-slate-200 hover:border-primaryBlue hover:text-primaryBlue transition">
+          <span>Ish beruvchi uchun</span>
+        </button>
+
+        <button onclick="openWorkspaceModal('admin')" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:text-primaryBlue transition" title="Admin Demo Panel">
+          <span>Admin</span>
+        </button>
+
+        <!-- Auth Button -->
+        <button id="open-auth-btn" class="px-4 py-2 rounded-xl bg-primaryBlue hover:bg-primaryHover text-white text-xs font-bold shadow-sm shadow-primaryBlue/30 transition">
+          <span id="auth-btn-label">Kirish</span>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button id="open-mobile-drawer" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-darkNavy dark:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       2. HERO SECTION WITH SMART SEARCH BAR & REAL WORKPLACE PHOTO
+  ================================================================= -->
+  <section id="home" class="hero-mesh pt-10 pb-16 md:pt-16 md:pb-24 border-b border-slate-200/70 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content & Search Bar (7 Cols) -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-primaryBlue/20 text-primaryBlue text-xs font-bold mb-5">
+            <span class="w-2 h-2 rounded-full bg-accentGreen animate-pulse"></span>
+            <span>O‘zbekistonning zamonaviy karyera ekotizimi (Demo Platforma)</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-darkNavy dark:text-white leading-[1.12] mb-4">
+            KELAJAGINGNI <span class="text-primaryBlue">BUGUN BOSHLА!</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-8">
+            Orzu qilgan ishingizni toping. O‘z imkoniyatlaringizni namoyon qiling. Minglab mutaxassislar va yetakchi kompaniyalarni birlashtiruvchi aqlli ish qidirish platformasi.
+          </p>
+
+          <!-- HERO SEARCH PANEL -->
+          <div class="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200 dark:border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <!-- Keyword Input with Autocomplete -->
+              <div class="md:col-span-5 relative">
+                <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1 px-1">Ish nomi yoki kasb</label>
+                <div class="relative">
+                  <input
+                    type="text"
+                    id="hero-keyword-input"
+                    autocomplete="off"
+                    placeholder="Masalan: Frontend, Marketing, Hisobchi..."
+                    class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm text-darkNavy dark:text-white outline-none"
+                  />
+                  <div id="hero-suggestions" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl z-30 overflow-hidden text-xs"></div>
+                </div>
+              </div>
+
+              <!-- City Selector -->
+              <div class="md:col-span-3">
+                <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1 px-1">Shahar</label>
+                <select id="hero-city-select" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3 py-2.5 text-sm text-darkNavy dark:text-white outline-none">
+                  <option value="Barchasi">Barcha shaharlar</option>
+                  <option value="Toshkent">Toshkent</option>
+                  <option value="Samarqand">Samarqand</option>
+                  <option value="Buxoro">Buxoro</option>
+                  <option value="Andijon">Andijon</option>
+                  <option value="Namangan">Namangan</option>
+                  <option value="Farg‘ona">Farg‘ona</option>
+                  <option value="Nukus">Nukus</option>
+                </select>
+              </div>
+
+              <!-- Job Type Selector -->
+              <div class="md:col-span-4 flex flex-col justify-between">
+                <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1 px-1">Ish turi</label>
+                <div class="flex gap-2">
+                  <select id="hero-type-select" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3 py-2.5 text-sm text-darkNavy dark:text-white outline-none">
+                    <option value="Barchasi">Barcha turlar</option>
+                    <option value="To‘liq stavka">To‘liq stavka</option>
+                    <option value="Masofaviy">Masofaviy</option>
+                    <option value="Gibrid">Gibrid</option>
+                    <option value="Yarim stavka">Yarim stavka</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-semibold">Ommabop:</span>
+                <button type="button" onclick="quickHeroSearch('Frontend')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-primaryBlue hover:text-white transition">Frontend</button>
+                <button type="button" onclick="quickHeroSearch('SMM')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-primaryBlue hover:text-white transition">SMM</button>
+                <button type="button" onclick="quickHeroSearch('Buxgalter')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-primaryBlue hover:text-white transition">Buxgalter</button>
+                <button type="button" onclick="quickHeroSearch('UI/UX')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-primaryBlue hover:text-white transition">UI/UX</button>
+              </div>
+              <button id="hero-search-btn" class="px-6 py-3 rounded-xl bg-primaryBlue hover:bg-primaryHover text-white text-sm font-bold shadow-lg shadow-primaryBlue/25 transition shrink-0">
+                ISH QIDIRISH
+              </button>
+            </div>
+          </div>
+
+          <!-- Platform Quick Metrics -->
+          <div class="mt-8 grid grid-cols-3 gap-4 max-w-lg">
+            <div>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold text-darkNavy dark:text-white" id="stat-total-jobs">22+</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Demo vakansiyalar</span>
+            </div>
+            <div>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold text-primaryBlue">10</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Asosiy yo‘nalishlar</span>
+            </div>
+            <div>
+              <span class="font-display text-2xl sm:text-3xl font-extrabold text-accentGreen">PDF CV</span>
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Bepul konstruktor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Professional Workplace Photo (5 Cols) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85"
+              alt="ISH TOP - Zamonaviy professional ish muhiti"
+              onerror="this.src='https://placehold.co/900x700/101828/2563EB?text=ISH+TOP+WORKSPACE'"
+              class="w-full h-[360px] sm:h-[430px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-darkNavy/80 via-transparent to-transparent"></div>
+
+            <!-- Floating SaaS Status Card -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-accentGreen/15 text-accentGreen flex items-center justify-center font-bold">✓</div>
+                <div>
+                  <p class="text-xs font-bold text-darkNavy dark:text-white">Tezkor CV yaratish va ariza topshirish</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">1 bosishda PDF rezyume va kabinet nazorati</p>
+                </div>
+              </div>
+              <a href="#cv-builder-section" class="px-3 py-2 rounded-xl bg-primaryBlue text-white text-xs font-bold shrink-0 hover:bg-primaryHover transition">
+                CV tuzish
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       3. 10 JOB CATEGORIES SECTION
+  ================================================================= -->
+  <section class="py-16 bg-white dark:bg-slate-900/50 border-b border-slate-200/70 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-primaryBlue block mb-1">SOHALAR BO‘YICHA QIDIRUV</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-darkNavy dark:text-white">
+            Mashhur ish kategoriyalari
+          </h2>
+        </div>
+        <button onclick="resetAllFilters()" class="mt-3 sm:mt-0 text-xs font-bold text-primaryBlue hover:underline">
+          Barcha kategoriyalarni ko‘rsatish →
+        </button>
+      </div>
+
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Dynamically populated with 10 categories -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       4. SMART SEARCH FILTERS + 22 DEMO JOB LISTINGS + PAGINATION
+  ================================================================= -->
+  <section id="jobs-section" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold uppercase tracking-widest text-primaryBlue">VAKANSIYALAR KATALOGI</span>
+            <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold">DEMO E'LONLAR</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-darkNavy dark:text-white">
+            So‘nggi demo ish e'lonlari (<span id="filtered-jobs-count" class="text-primaryBlue">22</span>)
+          </h2>
+        </div>
+
+        <!-- Sort & Quick Actions -->
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="sort-jobs-select" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold text-darkNavy dark:text-white outline-none">
+            <option value="newest">Saralash: Yangi e'lonlar</option>
+            <option value="salary-desc">Maosh: Yuqoridan pastga</option>
+            <option value="salary-asc">Maosh: Pastdan yuqoriga</option>
+          </select>
+          <button onclick="resetAllFilters()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-primaryBlue transition">
+            Filtrlarni tozalash
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- LEFT SIDEBAR: SMART FILTERS (3 COLS) -->
+        <aside class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-5">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h3 class="font-display text-base font-bold text-darkNavy dark:text-white">Aqlli filtrlar</h3>
+            <span class="text-[11px] text-primaryBlue font-semibold">Live</span>
+          </div>
+
+          <!-- Keyword Filter -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Kalit so‘z</label>
+            <input type="text" id="filter-keyword" placeholder="Kasb yoki ko‘nikma..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3 py-2 text-xs outline-none" />
+          </div>
+
+          <!-- Category Filter -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Kategoriya</label>
+            <select id="filter-category" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3 py-2 text-xs outline-none">
+              <option value="Barchasi">Barcha kategoriyalar</option>
+            </select>
+          </div>
+
+          <!-- City Filter -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Shahar</label>
+            <select id="filter-city" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3 py-2 text-xs outline-none">
+              <option value="Barchasi">Barcha shaharlar</option>
+              <option value="Toshkent">Toshkent</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Farg‘ona">Farg‘ona</option>
+              <option value="Nukus">Nukus</option>
+            </select>
+          </div>
+
+          <!-- Minimum Salary Range -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-600 dark:text-slate-300">Minimal maosh</span>
+              <span id="filter-salary-label" class="text-primaryBlue">0 so‘m</span>
+            </div>
+            <input type="range" id="filter-salary" min="0" max="20000000" step="1000000" value="0" class="w-full accent-primaryBlue cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+              <span>0</span>
+              <span>10 mln</span>
+              <span>20+ mln</span>
+            </div>
+          </div>
+
+          <!-- Remote Toggle -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Faqat masofaviy (Remote)</span>
+              <input type="checkbox" id="filter-remote" class="w-4 h-4 accent-primaryBlue rounded cursor-pointer" />
+            </label>
+          </div>
+
+          <!-- Experience Level -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">Tajriba darajasi</label>
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="exp-filter" value="Barchasi" checked class="accent-primaryBlue" />
+                <span>Barchasi</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="exp-filter" value="Tajribasiz" class="accent-primaryBlue" />
+                <span>Tajribasiz (Junior / Intern)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="exp-filter" value="1–3 yil" class="accent-primaryBlue" />
+                <span>1–3 yil</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="exp-filter" value="3–5 yil" class="accent-primaryBlue" />
+                <span>3–5 yil</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="exp-filter" value="5+ yil" class="accent-primaryBlue" />
+                <span>5+ yil</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT JOB FEED + PAGINATION (9 COLS) -->
+        <div class="lg:col-span-9">
+          <div id="jobs-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dynamically rendered job cards -->
+          </div>
+
+          <!-- Pagination Controls -->
+          <div id="jobs-pagination" class="mt-8 flex flex-wrap items-center justify-center gap-2">
+            <!-- Dynamically rendered page buttons -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       5. FAMOUS DEMO COMPANIES SECTION
+  ================================================================= -->
+  <section id="companies-section" class="py-16 bg-white dark:bg-slate-900/50 border-t border-b border-slate-200/70 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold uppercase tracking-widest text-primaryBlue">ISH BERUVCHILAR KATALOGI</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">DEMO KOMPANIYALAR</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-darkNavy dark:text-white">
+            Yetakchi demo kompaniyalar
+          </h2>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md">
+          Eslatma: Quyidagi kompaniyalar platforma imkoniyatlarini namoyish etish uchun yaratilgan demo profillardir.
+        </p>
+      </div>
+
+      <div id="companies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Dynamically populated 8 demo companies -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       6. INTERACTIVE CV BUILDER WITH LIVE PREVIEW & PDF EXPORT
+  ================================================================= -->
+  <section id="cv-builder-section" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-accentGreen/15 text-accentGreen text-xs font-bold uppercase tracking-wider mb-2">
+          BEPUL PROFESSIONAL CV KONSTRUKTOR
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-darkNavy dark:text-white mb-3">
+          O‘z professional rezyumeingizni yarating
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Ma'lumotlaringizni kiriting, jonli ko‘rinishni kuzating va bir tugma bilan <strong>PDF formatida</strong> yuklab oling yoki kabinetingizga saqlang.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT: CV FORM INPUTS (6 COLS) -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm">
+          <form id="cv-builder-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ism va familiya *</label>
+                <input type="text" id="cv-fullname" value="Sardorbek Alimov" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Kasb / Lavozim *</label>
+                <input type="text" id="cv-role" value="Senior Frontend Dasturchi" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Telefon raqam *</label>
+                <input type="text" id="cv-phone" value="+998 90 123 45 67" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email manzil *</label>
+                <input type="email" id="cv-email" value="sardor.alimov@example.uz" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Profil haqida qisqacha ma'lumot</label>
+              <textarea id="cv-summary" rows="3" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none">4+ yillik tajribaga ega natijaga yo‘naltirilgan mutaxassis. Zamonaviy veb-ilovalar arxitekturasi, UI/UX optimizatsiya va jamoaviy loyihalarda yuqori samaradorlikka erishganman.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ish tajribasi (Kompaniya, lavozim va yillar)</label>
+              <textarea id="cv-experience" rows="3" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none">• TechCore Solutions (2023 – Hozirgacha): Lead Frontend Engineer — SaaS platforma interfeysini yaratish.
+• Digital Bridge (2021 – 2023): Frontend Developer — E-commerce va CRM tizimlar.</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ta'lim</label>
+              <input type="text" id="cv-education" value="Toshkent Axborot Texnologiyalari Universiteti (TATU) — Dasturiy injiniring (2017–2021)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ko‘nikmalar (vergul bilan)</label>
+                <input type="text" id="cv-skills" value="JavaScript ES6+, HTML5, CSS3, Tailwind CSS, REST API, Git, UI/UX" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tillar</label>
+                <input type="text" id="cv-languages" value="O‘zbek (Ona tili), Ingliz (B2), Rus (B2)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row gap-3">
+              <button type="button" id="save-cv-btn" class="flex-1 py-3 px-5 rounded-xl bg-darkNavy dark:bg-slate-800 hover:bg-slate-800 text-white text-xs font-bold transition">
+                Kabinetga saqlash (LocalStorage)
+              </button>
+              <button type="button" id="download-cv-pdf-btn" class="flex-1 py-3 px-5 rounded-xl bg-accentGreen hover:bg-green-700 text-white text-xs font-bold shadow-lg shadow-accentGreen/25 transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>PDF formatida yuklab olish</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT: LIVE A4 CV PREVIEW (6 COLS) -->
+        <div class="lg:col-span-6">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold uppercase text-slate-500">Jonli CV ko‘rinishi (A4 Format)</span>
+            <span class="text-xs text-primaryBlue font-semibold">Real-vaqtda yangilanadi</span>
+          </div>
+
+          <div id="cv-a4-preview" class="bg-white text-darkNavy rounded-2xl shadow-xl border border-slate-200 p-7 sm:p-9">
+            <!-- Header -->
+            <div class="border-b-2 border-primaryBlue pb-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 id="prev-cv-name" class="font-display text-2xl sm:text-3xl font-extrabold text-darkNavy">Sardorbek Alimov</h3>
+                <p id="prev-cv-role" class="text-sm font-bold text-primaryBlue mt-0.5">Senior Frontend Dasturchi</p>
+              </div>
+              <div class="text-xs text-slate-600 sm:text-right space-y-1">
+                <p id="prev-cv-phone">+998 90 123 45 67</p>
+                <p id="prev-cv-email">sardor.alimov@example.uz</p>
+                <p class="text-[10px] text-slate-400">ISH TOP CV Builder orqali yaratilgan</p>
+              </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="mb-5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primaryBlue mb-1.5">Profil haqida</h4>
+              <p id="prev-cv-summary" class="text-xs text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primaryBlue mb-1.5">Ish tajribasi</h4>
+              <div id="prev-cv-experience" class="text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
+            </div>
+
+            <!-- Education -->
+            <div class="mb-5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primaryBlue mb-1.5">Ta'lim</h4>
+              <p id="prev-cv-education" class="text-xs text-slate-700 font-medium"></p>
+            </div>
+
+            <!-- Skills & Languages -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+              <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-primaryBlue mb-2">Ko‘nikmalar</h4>
+                <div id="prev-cv-skills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-primaryBlue mb-1.5">Tillar</h4>
+                <p id="prev-cv-languages" class="text-xs text-slate-700"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       7. ABOUT US SECTION (BIZ HAQIMIZDA)
+  ================================================================= -->
+  <section id="about-section" class="py-16 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <img
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=85"
+            alt="ISH TOP jamoasi va karyera maslahati"
+            onerror="this.src='https://placehold.co/800x600/2563EB/FFFFFF?text=ISH+TOP+TEAM'"
+            class="w-full h-80 object-cover rounded-3xl shadow-lg"
+          />
+        </div>
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-primaryBlue block mb-2">BIZ HAQIMIZDA</span>
+          <h2 class="font-display text-3xl font-extrabold text-darkNavy dark:text-white mb-4">
+            O‘zbekiston mehnat bozori uchun raqamli ko‘prik
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            <strong>ISH TOP</strong> — nomzodlarga o‘z salohiyatini to‘liq namoyon etish, kompaniyalarga esa eng munosib mutaxassislarni tez va shaffof tarzda topish imkonini beruvchi zamonaviy SaaS platforma.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+              <h4 class="font-bold text-sm text-primaryBlue mb-1">Nomzodlar uchun</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Bepul PDF CV konstruktor, aqlli qidiruv va arizalar holatini kuzatish.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+              <h4 class="font-bold text-sm text-accentGreen mb-1">Ish beruvchilar uchun</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Vakansiya joylashtirish, nomzodlar bazasi va tezkor HR boshqaruvi.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+              <h4 class="font-bold text-sm text-darkNavy dark:text-white mb-1">API-Ready Arxitektura</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Kelajakda backend va real autentifikatsiyaga ulash uchun tayyor tuzilma.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       8. FOOTER
+  ================================================================= -->
+  <footer class="bg-darkNavy text-slate-300 pt-16 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-primaryBlue flex items-center justify-center text-white font-bold">IT</div>
+            <span class="font-display text-xl font-extrabold text-white">ISH <span class="text-primaryBlue">TOP</span></span>
+          </div>
+          <p class="text-xs font-bold text-accentGreen uppercase tracking-wider mb-2">ORZUYINGDAGI ISHNI BUGUN TOP!</p>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            O‘zbekistondagi ish izlovchilar va ish beruvchilar uchun zamonaviy raqamli platforma.
+          </p>
+          <div class="flex gap-2">
+            <a href="https://t.me/share/url?url=https://ishtop.uz&text=ISH%20TOP%20-%20Orzuyingdagi%20ishni%20bugun%20top!" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-primaryBlue text-white text-xs font-semibold transition">
+              Telegram
+            </a>
+            <button onclick="showToast('Instagram sahifamiz: @ishtop.uz (Demo)', 'info')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-primaryBlue text-white text-xs font-semibold transition">
+              Instagram
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">Ish qidirish</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="#jobs-section" class="hover:text-white transition">Barcha demo vakansiyalar</a></li>
+            <li><a href="#cv-builder-section" class="hover:text-white transition">CV yaratish (PDF yuklash)</a></li>
+            <li><button onclick="openWorkspaceModal('user')" class="hover:text-white transition">Foydalanuvchi kabineti</button></li>
+            <li><button onclick="openCompareModal()" class="hover:text-white transition">Ishlarni solishtirish</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">Ish beruvchilar va Admin</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><button onclick="openWorkspaceModal('employer')" class="hover:text-white transition">Ish beruvchi kabineti (Demo)</button></li>
+            <li><button onclick="openWorkspaceModal('employer')" class="hover:text-white transition">Yangi vakansiya joylashtirish</button></li>
+            <li><button onclick="openWorkspaceModal('admin')" class="hover:text-white transition">Admin Panel (Demo interfeys)</button></li>
+            <li><a href="#about-section" class="hover:text-white transition">Yordam markazi va Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-white mb-4">Aloqa</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><strong class="text-white">Manzil:</strong> Toshkent sh., Amir Temur shoh ko‘chasi, 107B</li>
+            <li><strong class="text-white">Telefon:</strong> +998 (71) 200-00-00</li>
+            <li><strong class="text-white">Email:</strong> info@ishtop.uz</li>
+            <li><strong class="text-white">Telegram:</strong> @ishtop_support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 ISH TOP. Barcha huquqlar himoyalangan.</p>
+        <p>Demo platforma: Barcha vakansiyalar va kompaniyalar namoyish maqsadida yaratilgan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       TOAST CONTAINER
+  ================================================================= -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[90%] sm:w-auto pointer-events-none"></div>
+
+  <!-- =================================================================
+       MODALS & DRAWERS
+  ================================================================= -->
+
+  <!-- 1. JOB DETAILS MODAL -->
+  <div id="job-detail-modal" class="overlay-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-panel relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl my-8">
+      <button onclick="closeModal('job-detail-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-primaryBlue flex items-center justify-center font-bold">✕</button>
+      <div id="job-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- 2. JOB APPLICATION MODAL -->
+  <div id="apply-job-modal" class="overlay-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-panel relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl my-8">
+      <button onclick="closeModal('apply-job-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <span class="px-2.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-primaryBlue text-[11px] font-bold uppercase">ARIZA TOPSHIRISH (DEMO REJIM)</span>
+      <h3 id="apply-modal-job-title" class="font-display text-2xl font-extrabold text-darkNavy dark:text-white mt-2 mb-1">Lavozim nomi</h3>
+      <p id="apply-modal-company" class="text-xs text-slate-500 mb-5">Kompaniya nomi</p>
+
+      <form id="job-application-form" class="space-y-4">
+        <input type="hidden" id="apply-job-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">To‘liq ismingiz *</label>
+          <input type="text" id="app-fullname" required placeholder="Ism va familiyangiz" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Telefon *</label>
+            <input type="tel" id="app-phone" required placeholder="+998 90 123 45 67" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email *</label>
+            <input type="email" id="app-email" required placeholder="email@example.uz" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">CV tanlash yoki yuklash *</label>
+          <select id="app-cv-source" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none mb-2">
+            <option value="ISH TOP CV Builder (Saqlangan rezyume)">ISH TOP CV Builder orqali yaratilgan rezyume</option>
+            <option value="Yuklangan fayl">Kompyuterdan PDF/DOCX fayl tanlash</option>
+          </select>
+          <input type="file" id="app-cv-file" accept=".pdf,.doc,.docx" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-primaryBlue/10 file:text-primaryBlue file:font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Qo‘shimcha xabar (Cover Letter)</label>
+          <textarea id="app-message" rows="3" placeholder="Nima uchun aynan siz ushbu lavozimga mos kelasiz?" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-primaryBlue rounded-xl px-3.5 py-2.5 text-sm outline-none"></textarea>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-[11px] text-slate-500">
+          Backend integratsiyasi: Ariza yuborilganda <code class="text-primaryBlue">POST /api/v1/applications</code> formatida tayyorlanib, demo rejimda Kabinet va Ish beruvchi paneliga uzatiladi.
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-primaryBlue hover:bg-primaryHover text-white text-sm font-bold shadow-lg shadow-primaryBlue/25 transition">
+          Arizani yuborish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. JOB COMPARISON MODAL -->
+  <div id="compare-modal" class="overlay-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-panel relative w-full max-w-4xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl my-8">
+      <button onclick="closeModal('compare-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      <h3 class="font-display text-2xl font-extrabold text-darkNavy dark:text-white mb-1">Vakansiyalarni solishtirish</h3>
+      <p class="text-xs text-slate-500 mb-6">3 tagacha demo vakansiyani yonma-yon taqqoslang.</p>
+      <div id="compare-table-container" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- 4. MULTI-ROLE WORKSPACE MODAL (USER / EMPLOYER / ADMIN) -->
+  <div id="workspace-modal" class="overlay-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="modal-panel relative w-full max-w-6xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-6">
+      <!-- Top Workspace Switcher Bar -->
+      <div class="bg-darkNavy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchWorkspaceTab('user')" id="ws-tab-user" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-primaryBlue text-white">
+            Foydalanuvchi Kabineti
+          </button>
+          <button onclick="switchWorkspaceTab('employer')" id="ws-tab-employer" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+            Ish Beruvchi Kabineti (Demo)
+          </button>
+          <button onclick="switchWorkspaceTab('admin')" id="ws-tab-admin" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+            Admin Panel (Demo)
+          </button>
+        </div>
+        <button onclick="closeModal('workspace-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-600 text-white flex items-center justify-center font-bold transition">✕</button>
+      </div>
+
+      <!-- Dynamic Workspace Body -->
+      <div id="workspace-body" class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- 5. AUTH MODAL (LOGIN / REGISTER DEMO) -->
+  <div id="auth-modal" class="overlay-backdrop fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeModal('auth-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      <span class="px-2.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-primaryBlue text-[11px] font-bold">DEMO AUTENTIFIKATSIYA</span>
+      <h3 class="font-display text-2xl font-extrabold text-darkNavy dark:text-white mt-2 mb-5">ISH TOP tizimiga kirish</h3>
+
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Rolni tanlang</label>
+          <select id="auth-role" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold outline-none">
+            <option value="user">Ish qidiruvchi (Nomzod)</option>
+            <option value="employer">Ish beruvchi (HR / Kompaniya)</option>
+            <option value="admin">Administrator (Demo)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Ism va familiya *</label>
+          <input type="text" id="auth-name" required value="Sardorbek Alimov" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email *</label>
+          <input type="email" id="auth-email" required value="sardor.alimov@example.uz" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-primaryBlue hover:bg-primaryHover text-white text-sm font-bold shadow-lg">
+          Davom etish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. MOBILE NAVIGATION DRAWER -->
+  <div id="mobile-drawer-backdrop" class="overlay-backdrop fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm">
+    <div class="drawer-panel fixed right-0 top-0 bottom-0 w-72 max-w-[82vw] bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <span class="font-display text-lg font-extrabold">ISH <span class="text-primaryBlue">TOP</span></span>
+          <button onclick="closeModal('mobile-drawer-backdrop')" class="p-2 text-slate-500">✕</button>
+        </div>
+        <nav class="mt-5 flex flex-col space-y-2.5 text-sm font-semibold">
+          <a href="#home" onclick="closeModal('mobile-drawer-backdrop')" class="py-2 hover:text-primaryBlue">Bosh sahifa</a>
+          <a href="#jobs-section" onclick="closeModal('mobile-drawer-backdrop')" class="py-2 hover:text-primaryBlue">Ishlar</a>
+          <a href="#companies-section" onclick="closeModal('mobile-drawer-backdrop')" class="py-2 hover:text-primaryBlue">Kompaniyalar</a>
+          <a href="#cv-builder-section" onclick="closeModal('mobile-drawer-backdrop')" class="py-2 hover:text-primaryBlue">CV yaratish</a>
+          <a href="#about-section" onclick="closeModal('mobile-drawer-backdrop')" class="py-2 hover:text-primaryBlue">Biz haqimizda</a>
+        </nav>
+      </div>
+      <div class="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <button onclick="closeModal('mobile-drawer-backdrop'); openWorkspaceModal('user');" class="w-full py-2.5 rounded-xl bg-blue-50 dark:bg-slate-800 text-primaryBlue text-xs font-bold">Foydalanuvchi Kabineti</button>
+        <button onclick="closeModal('mobile-drawer-backdrop'); openWorkspaceModal('employer');" class="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Ish beruvchi uchun</button>
+        <button onclick="closeModal('mobile-drawer-backdrop'); openWorkspaceModal('admin');" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Admin Panel (Demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       2. VANILLA JAVASCRIPT APPLICATION LOGIC (script.js)
+  ================================================================= -->
+  <script>
+    /* =================================================================
+       A. DEMO DATA: 10 CATEGORIES, 8 COMPANIES, 22 UZBEKISTAN JOBS
+    ================================================================= */
+    const CATEGORIES = [
+      { name: 'IT va dasturlash', icon: '💻' },
+      { name: 'Marketing', icon: '📢' },
+      { name: 'Dizayn', icon: '🎨' },
+      { name: 'Moliya', icon: '📊' },
+      { name: 'Savdo', icon: '🤝' },
+      { name: 'Ta\'lim', icon: '🎓' },
+      { name: 'Tibbiyot', icon: '🩺' },
+      { name: 'Muhandislik', icon: '⚙️' },
+      { name: 'Logistika', icon: '🚚' },
+      { name: 'Mehmonxona va restoran', icon: '🍽️' }
+    ];
+
+    const DEMO_COMPANIES = [
+      { id: 'c1', name: 'UzTech Digital (Demo)', badge: 'UT', color: '#2563EB', industry: 'IT va FinTech', city: 'Toshkent', desc: 'Raqamli to‘lov tizimlari va bulutli SaaS yechimlar ishlab chiquvchi demo texnologiya kompaniyasi.' },
+      { id: 'c2', name: 'Samarkand Silk Logistics (Demo)', badge: 'SL', color: '#16A34A', industry: 'Logistika va Eksport', city: 'Samarqand', desc: 'Markaziy Osiyo bo‘ylab xalqaro yuk tashish va ombor logistikasi operatori.' },
+      { id: 'c3', name: 'Tashkent FinGroup (Demo)', badge: 'TF', color: '#0F172A', industry: 'Moliya va Audit', city: 'Toshkent', desc: 'Korporativ moliya, soliq maslahati va investitsiya tahlili markazi.' },
+      { id: 'c4', name: 'Oasis Hospitality Group (Demo)', badge: 'OH', color: '#D97706', industry: 'Mehmonxona va Restoran', city: 'Buxoro', desc: 'Zamonaviy butik-mehmonxonalar va milliy-yevropa restoranlar tarmog‘i.' },
+      { id: 'c5', name: 'EduNext Academy (Demo)', badge: 'EN', color: '#7C3AED', industry: 'Ta\'lim va EdTech', city: 'Toshkent', desc: 'Zamonaviy kasblar, xorijiy tillar va IT bo‘yicha o‘quv markazlar tarmog‘i.' },
+      { id: 'c6', name: 'MedLife Clinic (Demo)', badge: 'ML', color: '#DC2626', industry: 'Tibbiyot va Diagnostika', city: 'Andijon', desc: 'Yuqori texnologiyali laboratoriya va ko‘p tarmoqli tibbiyot klinikasi.' },
+      { id: 'c7', name: 'AgroBuild Engineering (Demo)', badge: 'AB', color: '#0284C7', industry: 'Muhandislik va Qurilish', city: 'Namangan', desc: 'Sanoat obyektlari va zamonaviy turar-joy majmualarini loyihalash.' },
+      { id: 'c8', name: 'BrandPulse Agency (Demo)', badge: 'BP', color: '#DB2777', industry: 'Marketing va Reklama', city: 'Toshkent', desc: 'Performance marketing, brending va raqamli kommunikatsiyalar agentligi.' }
+    ];
+
+    const INITIAL_DEMO_JOBS = [
+      {
+        id: 'job-1',
+        title: 'Senior Frontend Developer (JavaScript / UI)',
+        company: 'UzTech Digital (Demo)',
+        logoText: 'UT',
+        logoColor: '#2563EB',
+        category: 'IT va dasturlash',
+        city: 'Toshkent',
+        salaryMin: 15000000,
+        salaryMax: 22000000,
+        type: 'Gibrid',
+        remote: true,
+        experience: '3–5 yil',
+        date: 'Bugun, 10:15',
+        schedule: 'Dushanba – Juma, 09:00 – 18:00',
+        address: 'Toshkent sh., Mirzo Ulug‘bek tumani, IT-Park hududi (Demo manzil)',
+        tasks: ['Yuqori yuklamali web-platformalar arxitekturasini yaratish', 'REST API va WebSocket integratsiyalarini amalga oshirish', 'Junior dasturchilarga code-review o‘tkazish'],
+        requirements: ['JavaScript (ES6+), HTML5, CSS3 chuqur bilimi', 'Web-optimizatsiya va xavfsizlik asoslari', 'O‘zbek va texnik ingliz tilini bilish']
+      },
+      {
+        id: 'job-2',
+        title: 'Backend Python / Django Dasturchi',
+        company: 'UzTech Digital (Demo)',
+        logoText: 'UT',
+        logoColor: '#2563EB',
+        category: 'IT va dasturlash',
+        city: 'Toshkent',
+        salaryMin: 14000000,
+        salaryMax: 20000000,
+        type: 'Masofaviy',
+        remote: true,
+        experience: '3–5 yil',
+        date: 'Bugun, 09:40',
+        schedule: 'Moslashuvchan jadval (Remote)',
+        address: 'Masofaviy ish (O‘zbekiston bo‘ylab)',
+        tasks: ['Mikroservislar va RESTful API ishlab chiqish', 'PostgreSQL va Redis ma’lumotlar bazasini optimallashtirish', 'To‘lov shlyuzlari bilan xavfsiz integratsiya'],
+        requirements: ['Python 3, Django REST Framework yoki FastAPI', 'Docker, Git va Linux muhitida ishlash tajribasi']
+      },
+      {
+        id: 'job-3',
+        title: 'Performance Marketing Mutaxassisi',
+        company: 'BrandPulse Agency (Demo)',
+        logoText: 'BP',
+        logoColor: '#DB2777',
+        category: 'Marketing',
+        city: 'Toshkent',
+        salaryMin: 8000000,
+        salaryMax: 13000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: 'Kecha',
+        schedule: 'Dushanba – Juma, 10:00 – 19:00',
+        address: 'Toshkent sh., Yunusobod tumani, Amir Temur ko‘chasi (Demo)',
+        tasks: ['Meta Ads, Google Ads va Telegram Ads kampaniyalarini yuritish', 'ROI, ROMI va CAC ko‘rsatkichlarini tahlil qilish', 'A/B testlar orqali konversiyani oshirish'],
+        requirements: ['Target va kontekst reklama bo‘yicha kamida 1 yil tajriba', 'Google Analytics 4 va Yandex Metrika bilimi']
+      },
+      {
+        id: 'job-4',
+        title: 'Product UI/UX Dizayner (Figma)',
+        company: 'UzTech Digital (Demo)',
+        logoText: 'UT',
+        logoColor: '#2563EB',
+        category: 'Dizayn',
+        city: 'Toshkent',
+        salaryMin: 10000000,
+        salaryMax: 16000000,
+        type: 'Masofaviy',
+        remote: true,
+        experience: '1–3 yil',
+        date: 'Kecha',
+        schedule: 'Dushanba – Juma, 09:30 – 18:30',
+        address: 'Masofaviy / Toshkent ofisi',
+        tasks: ['Mobil va veb-ilovalar uchun Design System yaratish', 'Foydalanuvchi ssenariylari (User Flow) va prototiplar tuzish', 'Dasturchilar jamoasiga dizayn topshirish'],
+        requirements: ['Figma dasturida professional ishlash', 'Portfolioda kamida 3 ta real yoki konseptual loyiha']
+      },
+      {
+        id: 'job-5',
+        title: 'Bosh Buxgalter (1C 8.3)',
+        company: 'Tashkent FinGroup (Demo)',
+        logoText: 'TF',
+        logoColor: '#0F172A',
+        category: 'Moliya',
+        city: 'Toshkent',
+        salaryMin: 12000000,
+        salaryMax: 18000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '5+ yil',
+        date: '2 kun oldin',
+        schedule: 'Dushanba – Juma, 09:00 – 18:00',
+        address: 'Toshkent sh., Shayxontohur tumani (Demo manzil)',
+        tasks: ['Buxgalteriya va soliq hisobotlarini o‘z vaqtida topshirish', '1C 8.3 bazasida to‘liq hisob yuritish', 'Moliyaviy auditga tayyorgarlik'],
+        requirements: ['Oliy iqtisodiy ma’lumot', 'O‘zbekiston soliq qonunchiligi va Didox/My.soliq tizimlarini mukammal bilish']
+      },
+      {
+        id: 'job-6',
+        title: 'B2B Korporativ Savdo Menejeri',
+        company: 'Samarkand Silk Logistics (Demo)',
+        logoText: 'SL',
+        logoColor: '#16A34A',
+        category: 'Savdo',
+        city: 'Samarqand',
+        salaryMin: 7000000,
+        salaryMax: 15000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: '2 kun oldin',
+        schedule: 'Dushanba – Shanba, 09:00 – 18:00',
+        address: 'Samarqand sh., Registon tumani (Demo manzil)',
+        tasks: ['Yangi korporativ mijozlarni jalb qilish va shartnomalar tuzish', 'AmoCRM tizimida mijozlar bazasini yuritish', 'Oylik savdo rejasini bajarish'],
+        requirements: ['Muzokara olib borish mahorati', 'O‘zbek va rus tillarida ravon muloqot']
+      },
+      {
+        id: 'job-7',
+        title: 'IELTS Ingliz tili o‘qituvchisi (Band 8.0+)',
+        company: 'EduNext Academy (Demo)',
+        logoText: 'EN',
+        logoColor: '#7C3AED',
+        category: 'Ta\'lim',
+        city: 'Toshkent',
+        salaryMin: 9000000,
+        salaryMax: 16000000,
+        type: 'Yarim stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: '3 kun oldin',
+        schedule: 'Dush / Chor / Jum yoki Sesh / Pay / Shan',
+        address: 'Toshkent sh., Chilonzor tumani (Demo manzil)',
+        tasks: ['IELTS guruhlariga interaktiv darslar o‘tish', 'Talabalar uchun haftalik Mock Exam tahlili', 'O‘quv dasturini takomillashtirish'],
+        requirements: ['IELTS 8.0 yoki undan yuqori sertifikat', 'Kamida 1 yillik o‘qituvchilik tajribasi']
+      },
+      {
+        id: 'job-8',
+        title: 'Vrach-Terapevt / Diagnostika mutaxassisi',
+        company: 'MedLife Clinic (Demo)',
+        logoText: 'ML',
+        logoColor: '#DC2626',
+        category: 'Tibbiyot',
+        city: 'Andijon',
+        salaryMin: 8500000,
+        salaryMax: 13000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '3–5 yil',
+        date: '3 kun oldin',
+        schedule: 'Dushanba – Shanba, 08:30 – 16:30',
+        address: 'Andijon sh., Bobur shoh ko‘chasi (Demo manzil)',
+        tasks: ['Bemorlarni birlamchi ko‘rikdan o‘tkazish va tashxis qo‘yish', 'Zamonaviy diagnostika natijalarini tahlil qilish', 'Elektron tibbiy kartalarni yuritish'],
+        requirements: ['Oliy tibbiy ma’lumot va amaldagi malaka toifasi']
+      },
+      {
+        id: 'job-9',
+        title: 'Qurilish Muhandisi (PTO / AutoCAD)',
+        company: 'AgroBuild Engineering (Demo)',
+        logoText: 'AB',
+        logoColor: '#0284C7',
+        category: 'Muhandislik',
+        city: 'Namangan',
+        salaryMin: 11000000,
+        salaryMax: 17000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '3–5 yil',
+        date: '4 kun oldin',
+        schedule: 'Dushanba – Shanba, 09:00 – 18:00',
+        address: 'Namangan sh., Islom Karimov ko‘chasi (Demo manzil)',
+        tasks: ['Qurilish smeta va texnik hujjatlarini tayyorlash', 'Obyektlarda bajarilgan ishlar hajmini nazorat qilish', 'AutoCAD va Revit chizmalari bilan ishlash'],
+        requirements: ['Qurilish muhandisligi bo‘yicha oliy ma’lumot', 'AutoCAD, Excel va smeta dasturlarini bilish']
+      },
+      {
+        id: 'job-10',
+        title: 'Xalqaro Logistika Koordinatori',
+        company: 'Samarkand Silk Logistics (Demo)',
+        logoText: 'SL',
+        logoColor: '#16A34A',
+        category: 'Logistika',
+        city: 'Samarqand',
+        salaryMin: 8000000,
+        salaryMax: 14000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: '4 kun oldin',
+        schedule: 'Dushanba – Juma, 09:00 – 18:00',
+        address: 'Samarqand sh., Universitet xiyoboni (Demo manzil)',
+        tasks: ['Yevropa va MDH yo‘nalishlarida yuk tashishni tashkil etish', 'Bojxona hujjatlari (CMR, TIR) nazorati', 'Haydovchilar va mijozlar bilan doimiy aloqa'],
+        requirements: ['Logistika sohasida tajriba', 'Rus va ingliz tillarini bilish ustunlik beradi']
+      },
+      {
+        id: 'job-11',
+        title: 'Mehmonxona Boshqaruvchisi (Hotel Manager)',
+        company: 'Oasis Hospitality Group (Demo)',
+        logoText: 'OH',
+        logoColor: '#D97706',
+        category: 'Mehmonxona va restoran',
+        city: 'Buxoro',
+        salaryMin: 9500000,
+        salaryMax: 14500000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '3–5 yil',
+        date: '5 kun oldin',
+        schedule: '6/1 smenali jadval',
+        address: 'Buxoro sh., Labi Hovuz hududi (Demo manzil)',
+        tasks: ['Mehmonxona xizmat ko‘rsatish sifatini xalqaro standartlarda ushlash', 'Booking.com va OTA platformalari bilan ishlash', 'Xodimlar jamoasini boshqarish'],
+        requirements: ['HoReCa sohasida rahbarlik tajribasi', 'Ingliz va rus tillarida erkin so‘zlashish']
+      },
+      {
+        id: 'job-12',
+        title: 'Junior QA Tester (Manual & Automation)',
+        company: 'UzTech Digital (Demo)',
+        logoText: 'UT',
+        logoColor: '#2563EB',
+        category: 'IT va dasturlash',
+        city: 'Toshkent',
+        salaryMin: 5000000,
+        salaryMax: 8000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: 'Tajribasiz',
+        date: '5 kun oldin',
+        schedule: 'Dushanba – Juma, 09:00 – 18:00',
+        address: 'Toshkent sh., IT-Park (Demo manzil)',
+        tasks: ['Veb va mobil ilovalarni test-keyslar asosida tekshirish', 'Topilgan xatoliklarni Jira tizimida hujjatlashtirish', 'Postman orqali API testlash'],
+        requirements: ['QA nazariyasi va SDLC asoslarini bilish', 'Diqqatlilik va tahliliy fikrlash']
+      },
+      {
+        id: 'job-13',
+        title: 'SMM va Kontent Menejeri',
+        company: 'BrandPulse Agency (Demo)',
+        logoText: 'BP',
+        logoColor: '#DB2777',
+        category: 'Marketing',
+        city: 'Farg‘ona',
+        salaryMin: 5500000,
+        salaryMax: 9000000,
+        type: 'Masofaviy',
+        remote: true,
+        experience: '1–3 yil',
+        date: '6 kun oldin',
+        schedule: 'Moslashuvchan (Masofaviy)',
+        address: 'Masofaviy ish (Farg‘ona / O‘zbekiston)',
+        tasks: ['Instagram va Telegram kanallari uchun kontent-reja tuzish', 'Reels ssenariylari va kopirayting', 'Auditoriya faolligini oshirish'],
+        requirements: ['Kreativ fikrlash va savodli o‘zbek tili', 'Mobilografiya yoki CapCut asoslari']
+      },
+      {
+        id: 'job-14',
+        title: 'Grafik va Motion Dizayner',
+        company: 'BrandPulse Agency (Demo)',
+        logoText: 'BP',
+        logoColor: '#DB2777',
+        category: 'Dizayn',
+        city: 'Toshkent',
+        salaryMin: 7500000,
+        salaryMax: 12000000,
+        type: 'Gibrid',
+        remote: true,
+        experience: '1–3 yil',
+        date: '6 kun oldin',
+        schedule: 'Dushanba – Juma, 10:00 – 18:00',
+        address: 'Toshkent sh., Mirobod tumani (Demo manzil)',
+        tasks: ['Reklama bannerlari, brendbuk va qadoq dizaynlarini yaratish', 'After Effects dasturida qisqa animatsion roliklar tayyorlash'],
+        requirements: ['Adobe Illustrator, Photoshop va After Effects bilimi']
+      },
+      {
+        id: 'job-15',
+        title: 'Moliyaviy Tahlilchi (Financial Analyst)',
+        company: 'Tashkent FinGroup (Demo)',
+        logoText: 'TF',
+        logoColor: '#0F172A',
+        category: 'Moliya',
+        city: 'Toshkent',
+        salaryMin: 11000000,
+        salaryMax: 16500000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: '1 hafta oldin',
+        schedule: 'Dushanba – Juma, 09:00 – 18:00',
+        address: 'Toshkent sh., Yakkasaroy tumani (Demo manzil)',
+        tasks: ['P&L, Cash Flow va Balance Sheet modellarini tuzish', 'Investitsiya loyihalarining rentabelligini baholash', 'Power BI dashboardlar yaratish'],
+        requirements: ['MS Excel (murakkab formulalar, Pivot) va moliyaviy modellashtirish']
+      },
+      {
+        id: 'job-16',
+        title: 'Call-Markaz Sotuv Operatori',
+        company: 'EduNext Academy (Demo)',
+        logoText: 'EN',
+        logoColor: '#7C3AED',
+        category: 'Savdo',
+        city: 'Toshkent',
+        salaryMin: 4500000,
+        salaryMax: 8500000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: 'Tajribasiz',
+        date: '1 hafta oldin',
+        schedule: 'Smenali (09:00–17:00 yoki 13:00–21:00)',
+        address: 'Toshkent sh., Olmazor tumani (Demo manzil)',
+        tasks: ['Kiruvchi murojaatlarga javob berish va kurslar bo‘yicha maslahat', 'Ochiq darslarga nomzodlarni yozish'],
+        requirements: ['Xushmuomalalik, aniq nutq va o‘rganishga ishtiyoq']
+      },
+      {
+        id: 'job-17',
+        title: 'Frontend Dasturlash Mentori',
+        company: 'EduNext Academy (Demo)',
+        logoText: 'EN',
+        logoColor: '#7C3AED',
+        category: 'Ta\'lim',
+        city: 'Samarqand',
+        salaryMin: 8000000,
+        salaryMax: 13000000,
+        type: 'Yarim stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: '1 hafta oldin',
+        schedule: 'Kechki guruhlar (18:00 – 21:00)',
+        address: 'Samarqand sh., Beruniy ko‘chasi (Demo manzil)',
+        tasks: ['Talabalarga HTML, CSS va JavaScript asoslarini amaliy o‘rgatish', 'Uy vazifalari va bitiruv loyihalarini tekshirish'],
+        requirements: ['Amaliy dasturlash tajribasi va tushuntira olish qobiliyati']
+      },
+      {
+        id: 'job-18',
+        title: 'Katta Hamshira / Tibbiy Koordinator',
+        company: 'MedLife Clinic (Demo)',
+        logoText: 'ML',
+        logoColor: '#DC2626',
+        category: 'Tibbiyot',
+        city: 'Nukus',
+        salaryMin: 5000000,
+        salaryMax: 7500000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '1–3 yil',
+        date: '1 hafta oldin',
+        schedule: 'Dushanba – Shanba, 08:00 – 16:00',
+        address: 'Nukus sh., Do‘stlik guzari (Demo manzil)',
+        tasks: ['Muolaja xonalari faoliyatini muvofiqlashtirish', 'Sanitariya-gigiyena qoidalariga rioya etilishini nazorat qilish'],
+        requirements: ['O‘rta maxsus tibbiy ma’lumot va hamshiralik sertifikati']
+      },
+      {
+        id: 'job-19',
+        title: 'Elektr Energetika Muhandisi',
+        company: 'AgroBuild Engineering (Demo)',
+        logoText: 'AB',
+        logoColor: '#0284C7',
+        category: 'Muhandislik',
+        city: 'Toshkent',
+        salaryMin: 10000000,
+        salaryMax: 15000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '3–5 yil',
+        date: '1 hafta oldin',
+        schedule: 'Dushanba – Juma, 09:00 – 18:00',
+        address: 'Toshkent sh., Sergeli tumani (Demo manzil)',
+        tasks: ['Sanoat binolari elektr ta’minoti loyihalarini ishlab chiqish', 'Quyosh panellari va zaxira generator tizimlarini hisoblash'],
+        requirements: ['Energetika muhandisligi diplomi va Xavfsizlik ruxsatnomasi']
+      },
+      {
+        id: 'job-20',
+        title: 'Ombor Logistikasi Boshlig‘i (WMS)',
+        company: 'Samarkand Silk Logistics (Demo)',
+        logoText: 'SL',
+        logoColor: '#16A34A',
+        category: 'Logistika',
+        city: 'Toshkent',
+        salaryMin: 9000000,
+        salaryMax: 13500000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '3–5 yil',
+        date: '2 hafta oldin',
+        schedule: 'Dushanba – Shanba, 09:00 – 18:00',
+        address: 'Toshkent sh., Zangiota logistika markazi (Demo manzil)',
+        tasks: ['Tovarlarni qabul qilish, saqlash va jo‘natish jarayonini boshqarish', 'Inventarizatsiya va WMS tizimi nazorati'],
+        requirements: ['Ombor xo‘jaligini boshqarish tajribasi']
+      },
+      {
+        id: 'job-21',
+        title: 'Bosh Oshpaz (Sous-Chef / Executive Chef)',
+        company: 'Oasis Hospitality Group (Demo)',
+        logoText: 'OH',
+        logoColor: '#D97706',
+        category: 'Mehmonxona va restoran',
+        city: 'Toshkent',
+        salaryMin: 12000000,
+        salaryMax: 18000000,
+        type: 'To‘liq stavka',
+        remote: false,
+        experience: '5+ yil',
+        date: '2 hafta oldin',
+        schedule: '5/2 smenali grafik',
+        address: 'Toshkent sh., Taras Shevchenko ko‘chasi (Demo manzil)',
+        tasks: ['Yevropa va mualliflik menyusini ishlab chiqish', 'Oshxona jamoasi va texnologik kartalar nazorati'],
+        requirements: ['Restoran sohasida kamida 5 yillik tajriba']
+      },
+      {
+        id: 'job-22',
+        title: 'DevOps & Cloud Engineer (AWS / Linux)',
+        company: 'UzTech Digital (Demo)',
+        logoText: 'UT',
+        logoColor: '#2563EB',
+        category: 'IT va dasturlash',
+        city: 'Toshkent',
+        salaryMin: 18000000,
+        salaryMax: 26000000,
+        type: 'Masofaviy',
+        remote: true,
+        experience: '3–5 yil',
+        date: '2 hafta oldin',
+        schedule: 'Masofaviy / Gibrid',
+        address: 'Masofaviy (O‘zbekiston)',
+        tasks: ['CI/CD pipeline’larni avtomatlashtirish', 'Kubernetes klasterlari va server monitoringini ta’minlash'],
+        requirements: ['Linux, Docker, Kubernetes, Nginx, Terraform tajribasi']
+      }
+    ];
+
+    /* =================================================================
+       B. APPLICATION STATE & LOCALSTORAGE SYNC
+    ================================================================= */
+    const STORAGE_KEYS = {
+      JOBS: 'ishtop_jobs_v1',
+      WISHLIST: 'ishtop_wishlist_v1',
+      COMPARE: 'ishtop_compare_v1',
+      APPLICATIONS: 'ishtop_applications_v1',
+      CV: 'ishtop_cv_v1',
+      USER: 'ishtop_user_v1',
+      NOTIFS: 'ishtop_notifs_v1'
+    };
+
+    let state = {
+      jobs: JSON.parse(localStorage.getItem(STORAGE_KEYS.JOBS)) || [...INITIAL_DEMO_JOBS],
+      wishlist: JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST)) || ['job-1', 'job-4'],
+      compare: JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPARE)) || [],
+      applications: JSON.parse(localStorage.getItem(STORAGE_KEYS.APPLICATIONS)) || [
+        {
+          id: 'app-demo-1',
+          jobId: 'job-1',
+          jobTitle: 'Senior Frontend Developer (JavaScript / UI)',
+          company: 'UzTech Digital (Demo)',
+          applicantName: 'Sardorbek Alimov',
+          phone: '+998 90 123 45 67',
+          email: 'sardor.alimov@example.uz',
+          cvSource: 'ISH TOP CV Builder',
+          message: 'JavaScript va SaaS arxitekturasi bo‘yicha 4 yillik tajribam bor.',
+          status: 'Intervyuga taklif',
+          date: 'Kecha'
+        }
+      ],
+      savedCV: JSON.parse(localStorage.getItem(STORAGE_KEYS.CV)) || null,
+      userProfile: JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || {
+        name: 'Sardorbek Alimov',
+        email: 'sardor.alimov@example.uz',
+        phone: '+998 90 123 45 67',
+        city: 'Toshkent',
+        role: 'user'
+      },
+      notifications: JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTIFS)) || [
+        { id: 1, text: 'UzTech Digital (Demo) arizangizni "Intervyuga taklif" holatiga o‘tkazdi.', time: '1 soat oldin', unread: true },
+        { id: 2, text: 'ISH TOP CV Builder endi PDF formatida yuklashni qo‘llab-quvvatlaydi!', time: 'Bugun', unread: true }
+      ],
+      filters: {
+        keyword: '',
+        category: 'Barchasi',
+        city: 'Barchasi',
+        jobType: 'Barchasi',
+        minSalary: 0,
+        remoteOnly: false,
+        experience: 'Barchasi',
+        sortBy: 'newest'
+      },
+      currentPage: 1,
+      perPage: 6,
+      activeWorkspaceTab: 'user'
+    };
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEYS.JOBS, JSON.stringify(state.jobs));
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(state.wishlist));
+      localStorage.setItem(STORAGE_KEYS.COMPARE, JSON.stringify(state.compare));
+      localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(state.applications));
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.userProfile));
+      localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(state.notifications));
+      if (state.savedCV) {
+        localStorage.setItem(STORAGE_KEYS.CV, JSON.stringify(state.savedCV));
+      }
+    }
+
+    function formatUZS(num) {
+      return Number(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function formatSalaryRange(min, max) {
+      return `${formatUZS(min)} – ${formatUZS(max)} so‘m`;
+    }
+
+    /* =================================================================
+       C. CATEGORIES & COMPANIES RENDERING
+    ================================================================= */
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      const select = document.getElementById('filter-category');
+
+      // Populate sidebar category select once
+      if (select.options.length <= 1) {
+        CATEGORIES.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat.name;
+          opt.textContent = cat.name;
+          select.appendChild(opt);
+        });
+      }
+
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const count = state.jobs.filter(j => j.category === cat.name).length;
+        const isActive = state.filters.category === cat.name;
+        return `
+          <button
+            onclick="selectCategoryFilter('${cat.name.replace(/'/g, "\\'")}')"
+            class="saas-card text-left p-4 rounded-2xl border ${
+              isActive
+                ? 'bg-primaryBlue text-white border-primaryBlue shadow-lg shadow-primaryBlue/25'
+                : 'bg-surfaceLight dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 text-darkNavy dark:text-white'
+            }"
+          >
+            <div class="w-10 h-10 rounded-xl ${isActive ? 'bg-white/20' : 'bg-white dark:bg-slate-900'} flex items-center justify-center text-xl mb-3 shadow-sm">
+              ${cat.icon}
+            </div>
+            <h3 class="font-display text-sm font-bold leading-snug mb-1">${cat.name}</h3>
+            <span class="text-xs ${isActive ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'}">
+              ${count} ta demo vakansiya
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategoryFilter(catName) {
+      state.filters.category = state.filters.category === catName ? 'Barchasi' : catName;
+      document.getElementById('filter-category').value = state.filters.category;
+      state.currentPage = 1;
+      renderCategories();
+      renderJobs();
+      document.getElementById('jobs-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCompanies() {
+      const grid = document.getElementById('companies-grid');
+      grid.innerHTML = DEMO_COMPANIES.map(comp => {
+        const jobCount = state.jobs.filter(j => j.company === comp.name).length;
+        return `
+          <div class="saas-card bg-surfaceLight dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-extrabold text-lg shadow-sm" style="background-color: ${comp.color}">
+                  ${comp.badge}
+                </div>
+                <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-500">
+                  DEMO KOMPANIYA
+                </span>
+              </div>
+              <h3 class="font-display text-base font-bold text-darkNavy dark:text-white mb-0.5">${comp.name}</h3>
+              <p class="text-xs font-semibold text-primaryBlue mb-2">${comp.industry} &bull; ${comp.city}</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${comp.desc}</p>
+            </div>
+            <button onclick="filterByCompany('${comp.name.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-primaryBlue text-xs font-bold text-primaryBlue transition">
+              ${jobCount} ta demo vakansiyani ko‘rish
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterByCompany(companyName) {
+      resetAllFilters(false);
+      state.filters.keyword = companyName.replace(' (Demo)', '');
+      document.getElementById('filter-keyword').value = state.filters.keyword;
+      renderJobs();
+      document.getElementById('jobs-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =================================================================
+       D. SMART SEARCH, FILTERING & PAGINATED JOB CARDS
+    ================================================================= */
+    function getFilteredJobs() {
+      let list = [...state.jobs];
+      const f = state.filters;
+
+      if (f.keyword.trim() !== '') {
+        const q = f.keyword.toLowerCase().trim();
+        list = list.filter(j =>
+          j.title.toLowerCase().includes(q) ||
+          j.company.toLowerCase().includes(q) ||
+          j.category.toLowerCase().includes(q) ||
+          j.tasks.some(t => t.toLowerCase().includes(q))
+        );
+      }
+
+      if (f.category !== 'Barchasi') {
+        list = list.filter(j => j.category === f.category);
+      }
+
+      if (f.city !== 'Barchasi') {
+        list = list.filter(j => j.city === f.city);
+      }
+
+      if (f.jobType !== 'Barchasi') {
+        list = list.filter(j => j.type === f.jobType);
+      }
+
+      if (f.minSalary > 0) {
+        list = list.filter(j => j.salaryMax >= f.minSalary);
+      }
+
+      if (f.remoteOnly) {
+        list = list.filter(j => j.remote === true || j.type === 'Masofaviy');
+      }
+
+      if (f.experience !== 'Barchasi') {
+        list = list.filter(j => j.experience === f.experience);
+      }
+
+      if (f.sortBy === 'salary-desc') {
+        list.sort((a, b) => b.salaryMax - a.salaryMax);
+      } else if (f.sortBy === 'salary-asc') {
+        list.sort((a, b) => a.salaryMin - b.salaryMin);
+      }
+
+      return list;
+    }
+
+    function renderJobs() {
+      const filtered = getFilteredJobs();
+      document.getElementById('filtered-jobs-count').textContent = filtered.length;
+      document.getElementById('stat-total-jobs').textContent = `${state.jobs.length}+`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+      if (state.currentPage > totalPages) state.currentPage = 1;
+
+      const startIdx = (state.currentPage - 1) * state.perPage;
+      const paginated = filtered.slice(startIdx, startIdx + state.perPage);
+
+      const grid = document.getElementById('jobs-feed-grid');
+
+      if (paginated.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center">
+            <p class="font-display text-lg font-bold text-darkNavy dark:text-white mb-2">Mos keluvchi demo vakansiya topilmadi</p>
+            <p class="text-xs text-slate-500 mb-5">Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalang.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-primaryBlue text-white text-xs font-bold">Barcha vakansiyalarni ko‘rish</button>
+          </div>
+        `;
+        document.getElementById('jobs-pagination').innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = paginated.map(job => {
+        const isSaved = state.wishlist.includes(job.id);
+        const isCompared = state.compare.includes(job.id);
+
+        return `
+          <article class="saas-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <!-- Top Header: Logo, Demo Badge, Wishlist & Compare -->
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0" style="background-color: ${job.logoColor}">
+                    ${job.logoText}
+                  </div>
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 text-[10px] font-bold uppercase mb-0.5">
+                      DEMO VAKANSIYA
+                    </span>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${job.company}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    onclick="toggleCompare('${job.id}')"
+                    title="Solishtirishga qo‘shish"
+                    class="p-2 rounded-xl border text-xs font-bold transition ${
+                      isCompared
+                        ? 'bg-accentGreen/15 border-accentGreen text-accentGreen'
+                        : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 hover:text-primaryBlue'
+                    }"
+                  >
+                    ⚖️
+                  </button>
+                  <button
+                    onclick="toggleWishlist('${job.id}')"
+                    title="Saqlash (Wishlist)"
+                    class="p-2 rounded-xl border text-xs transition ${
+                      isSaved
+                        ? 'bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-800 text-red-500'
+                        : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-red-500'
+                    }"
+                  >
+                    ${isSaved ? '❤️' : '🤍'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Job Title & Salary -->
+              <h3 onclick="openJobDetail('${job.id}')" class="font-display text-lg font-extrabold text-darkNavy dark:text-white hover:text-primaryBlue cursor-pointer leading-snug mb-1.5 transition">
+                ${job.title}
+              </h3>
+
+              <div class="text-sm font-extrabold text-accentGreen mb-3.5">
+                ${formatSalaryRange(job.salaryMin, job.salaryMax)}
+              </div>
+
+              <!-- Badges: City, Type, Experience -->
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold">
+                  📍 ${job.city}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-primaryBlue text-[11px] font-semibold">
+                  💼 ${job.type}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold">
+                  ⏳ ${job.experience}
+                </span>
+              </div>
+            </div>
+
+            <!-- Footer: Date & CTA -->
+            <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">${job.date}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="openApplyModal('${job.id}')" class="px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/70 hover:bg-primaryBlue text-primaryBlue hover:text-white text-xs font-bold transition">
+                  Ariza
+                </button>
+                <button onclick="openJobDetail('${job.id}')" class="px-3.5 py-2 rounded-xl bg-primaryBlue hover:bg-primaryHover text-white text-xs font-bold transition">
+                  Batafsil ko‘rish
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const container = document.getElementById('jobs-pagination');
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const active = i === state.currentPage;
+        html += `
+          <button
+            onclick="goToPage(${i})"
+            class="w-9 h-9 rounded-xl text-xs font-bold transition ${
+              active
+                ? 'bg-primaryBlue text-white shadow-md shadow-primaryBlue/25'
+                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-darkNavy dark:text-slate-200 hover:border-primaryBlue'
+            }"
+          >
+            ${i}
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      state.currentPage = page;
+      renderJobs();
+      document.getElementById('jobs-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters(shouldRender = true) {
+      state.filters = {
+        keyword: '',
+        category: 'Barchasi',
+        city: 'Barchasi',
+        jobType: 'Barchasi',
+        minSalary: 0,
+        remoteOnly: false,
+        experience: 'Barchasi',
+        sortBy: 'newest'
+      };
+      state.currentPage = 1;
+
+      document.getElementById('hero-keyword-input').value = '';
+      document.getElementById('hero-city-select').value = 'Barchasi';
+      document.getElementById('hero-type-select').value = 'Barchasi';
+      document.getElementById('filter-keyword').value = '';
+      document.getElementById('filter-category').value = 'Barchasi';
+      document.getElementById('filter-city').value = 'Barchasi';
+      document.getElementById('filter-salary').value = 0;
+      document.getElementById('filter-salary-label').textContent = '0 so‘m';
+      document.getElementById('filter-remote').checked = false;
+      document.querySelector('input[name="exp-filter"][value="Barchasi"]').checked = true;
+
+      if (shouldRender) {
+        renderCategories();
+        renderJobs();
+      }
+    }
+
+    /* =================================================================
+       E. JOB DETAILS, APPLICATION, WISHLIST & COMPARISON
+    ================================================================= */
+    function openJobDetail(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+
+      document.getElementById('job-detail-content').innerHTML = `
+        <div class="flex items-center gap-3.5 mb-5">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-display font-extrabold text-xl" style="background-color: ${job.logoColor}">
+            ${job.logoText}
+          </div>
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold">DEMO VAKANSIYA</span>
+            <h3 class="font-display text-2xl font-extrabold text-darkNavy dark:text-white mt-1">${job.title}</h3>
+            <p class="text-xs font-semibold text-primaryBlue">${job.company} &bull; ${job.city}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800/80 mb-6 text-xs">
+          <div>
+            <span class="text-slate-400 block">Maosh:</span>
+            <strong class="text-accentGreen font-bold">${formatSalaryRange(job.salaryMin, job.salaryMax)}</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Ish turi:</span>
+            <strong class="text-darkNavy dark:text-white">${job.type}</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Tajriba:</span>
+            <strong class="text-darkNavy dark:text-white">${job.experience}</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Ish jadvali:</span>
+            <strong class="text-darkNavy dark:text-white">${job.schedule}</strong>
+          </div>
+        </div>
+
+        <div class="space-y-5 text-sm text-slate-700 dark:text-slate-300 mb-7">
+          <div>
+            <h4 class="font-display text-sm font-bold uppercase text-darkNavy dark:text-white mb-2">Ish vazifalari:</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs">
+              ${job.tasks.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display text-sm font-bold uppercase text-darkNavy dark:text-white mb-2">Nomzodga talablar:</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs">
+              ${job.requirements.map(r => `<li>${r}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-primaryBlue/20 text-xs">
+            <strong>Manzil:</strong> ${job.address}
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="closeModal('job-detail-modal'); openApplyModal('${job.id}');" class="flex-1 py-3.5 rounded-xl bg-primaryBlue hover:bg-primaryHover text-white text-sm font-bold shadow-lg">
+            Ariza topshirish
+          </button>
+          <button onclick="toggleWishlist('${job.id}'); openJobDetail('${job.id}');" class="px-5 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">
+            ${state.wishlist.includes(job.id) ? '❤️ Saqlangan' : '🤍 Saqlash'}
+          </button>
+        </div>
+      `;
+      openModal('job-detail-modal');
+    }
+
+    function openApplyModal(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+
+      document.getElementById('apply-job-id').value = job.id;
+      document.getElementById('apply-modal-job-title').textContent = job.title;
+      document.getElementById('apply-modal-company').textContent = `${job.company} • ${job.city}`;
+      document.getElementById('app-fullname').value = state.userProfile.name || '';
+      document.getElementById('app-phone').value = state.userProfile.phone || '';
+      document.getElementById('app-email').value = state.userProfile.email || '';
+
+      openModal('apply-job-modal');
+    }
+
+    document.getElementById('job-application-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const jobId = document.getElementById('apply-job-id').value;
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+
+      const fileInput = document.getElementById('app-cv-file');
+      const cvChoice = document.getElementById('app-cv-source').value;
+      const cvLabel = fileInput.files.length > 0 ? `Fayl: ${fileInput.files[0].name}` : cvChoice;
+
+      const newApplication = {
+        id: 'app-' + Date.now(),
+        jobId: job.id,
+        jobTitle: job.title,
+        company: job.company,
+        applicantName: document.getElementById('app-fullname').value.trim(),
+        phone: document.getElementById('app-phone').value.trim(),
+        email: document.getElementById('app-email').value.trim(),
+        cvSource: cvLabel,
+        message: document.getElementById('app-message').value.trim() || 'Ushbu lavozim bo‘yicha nomzodligimni ko‘rib chiqishingizni so‘rayman.',
+        status: 'Ko‘rib chiqilmoqda',
+        date: 'Hozirgina'
+      };
+
+      state.applications.unshift(newApplication);
+      addNotification(`"${job.title}" vakansiyasiga arizangiz muvaffaqiyatli yuborildi!`);
+      persistState();
+      closeModal('apply-job-modal');
+      document.getElementById('job-application-form').reset();
+      showToast('Arizangiz muvaffaqiyatli yuborildi! Holatini Kabinetda kuzating.', 'success');
+    });
+
+    function toggleWishlist(jobId) {
+      if (state.wishlist.includes(jobId)) {
+        state.wishlist = state.wishlist.filter(id => id !== jobId);
+        showToast('Vakansiya saqlanganlardan olib tashlandi', 'info');
+      } else {
+        state.wishlist.push(jobId);
+        showToast('Vakansiya saqlanganlarga qo‘shildi ❤️', 'success');
+      }
+      persistState();
+      renderJobs();
+    }
+
+    function toggleCompare(jobId) {
+      if (state.compare.includes(jobId)) {
+        state.compare = state.compare.filter(id => id !== jobId);
+        showToast('Solishtirish ro‘yxatidan olib tashlandi', 'info');
+      } else {
+        if (state.compare.length >= 3) {
+          showToast('Bir vaqtda ko‘pi bilan 3 ta vakansiyani solishtirish mumkin!', 'info');
+          return;
+        }
+        state.compare.push(jobId);
+        showToast('Vakansiya solishtirishga qo‘shildi ⚖️', 'success');
+      }
+      document.getElementById('compare-count-badge').textContent = state.compare.length;
+      persistState();
+      renderJobs();
+    }
+
+    function openCompareModal() {
+      const container = document.getElementById('compare-table-container');
+      const items = state.jobs.filter(j => state.compare.includes(j.id));
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-surfaceLight dark:bg-slate-800 rounded-2xl">
+            <p class="text-sm font-bold mb-2">Solishtirish uchun vakansiya tanlanmagan</p>
+            <p class="text-xs text-slate-500">Vakansiya kartasidagi ⚖️ tugmasini bosing (3 tagacha).</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700">
+                <th class="p-3 font-bold text-slate-400">Mezon</th>
+                ${items.map(j => `
+                  <th class="p-3 font-display text-sm font-extrabold text-darkNavy dark:text-white">
+                    ${j.title}
+                    <button onclick="toggleCompare('${j.id}'); openCompareModal();" class="block text-[11px] font-normal text-red-500 mt-1 hover:underline">Olib tashlash</button>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="p-3 font-bold">Kompaniya</td>
+                ${items.map(j => `<td class="p-3">${j.company}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Maosh</td>
+                ${items.map(j => `<td class="p-3 font-bold text-accentGreen">${formatSalaryRange(j.salaryMin, j.salaryMax)}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Shahar</td>
+                ${items.map(j => `<td class="p-3">${j.city}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Ish turi</td>
+                ${items.map(j => `<td class="p-3">${j.type}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Tajriba</td>
+                ${items.map(j => `<td class="p-3">${j.experience}</td>`).join('')}
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Harakat</td>
+                ${items.map(j => `<td class="p-3"><button onclick="closeModal('compare-modal'); openApplyModal('${j.id}');" class="px-3 py-1.5 rounded-lg bg-primaryBlue text-white font-bold">Ariza topshirish</button></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        `;
+      }
+      openModal('compare-modal');
+    }
+
+    /* =================================================================
+       F. CV BUILDER LIVE PREVIEW + PDF DOWNLOAD
+    ================================================================= */
+    function updateCVPreview() {
+      const name = document.getElementById('cv-fullname').value || 'Ism Familiya';
+      const role = document.getElementById('cv-role').value || 'Mutaxassis';
+      const phone = document.getElementById('cv-phone').value || '';
+      const email = document.getElementById('cv-email').value || '';
+      const summary = document.getElementById('cv-summary').value || '';
+      const experience = document.getElementById('cv-experience').value || '';
+      const education = document.getElementById('cv-education').value || '';
+      const skillsRaw = document.getElementById('cv-skills').value || '';
+      const languages = document.getElementById('cv-languages').value || '';
+
+      document.getElementById('prev-cv-name').textContent = name;
+      document.getElementById('prev-cv-role').textContent = role;
+      document.getElementById('prev-cv-phone').textContent = phone;
+      document.getElementById('prev-cv-email').textContent = email;
+      document.getElementById('prev-cv-summary').textContent = summary;
+      document.getElementById('prev-cv-experience').textContent = experience;
+      document.getElementById('prev-cv-education').textContent = education;
+      document.getElementById('prev-cv-languages').textContent = languages;
+
+      const skillsList = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
+      document.getElementById('prev-cv-skills').innerHTML = skillsList.map(s => `
+        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-primaryBlue text-[11px] font-bold">${s}</span>
+      `).join('');
+    }
+
+    function getCVDataObject() {
+      return {
+        fullname: document.getElementById('cv-fullname').value.trim(),
+        role: document.getElementById('cv-role').value.trim(),
+        phone: document.getElementById('cv-phone').value.trim(),
+        email: document.getElementById('cv-email').value.trim(),
+        summary: document.getElementById('cv-summary').value.trim(),
+        experience: document.getElementById('cv-experience').value.trim(),
+        education: document.getElementById('cv-education').value.trim(),
+        skills: document.getElementById('cv-skills').value.trim(),
+        languages: document.getElementById('cv-languages').value.trim(),
+        updatedAt: new Date().toLocaleDateString('uz-UZ')
+      };
+    }
+
+    document.getElementById('save-cv-btn').addEventListener('click', () => {
+      state.savedCV = getCVDataObject();
+      persistState();
+      showToast('CV ma’lumotlaringiz Foydalanuvchi kabinetiga saqlandi!', 'success');
+    });
+
+    document.getElementById('download-cv-pdf-btn').addEventListener('click', () => {
+      const element = document.getElementById('cv-a4-preview');
+      const fullName = (document.getElementById('cv-fullname').value || 'ISH_TOP_CV').replace(/\s+/g, '_');
+
+      if (typeof html2pdf !== 'undefined') {
+        const opt = {
+          margin: 10,
+          filename: `${fullName}_CV.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        showToast('PDF fayl tayyorlanmoqda...', 'info');
+        html2pdf().set(opt).from(element).save().then(() => {
+          showToast('CV PDF formatida yuklab olindi!', 'success');
+        }).catch(() => {
+          window.print();
+        });
+      } else {
+        window.print();
+      }
+    });
+
+    /* =================================================================
+       G. MULTI-ROLE WORKSPACES: USER, EMPLOYER & ADMIN DEMO PANEL
+    ================================================================= */
+    function openWorkspaceModal(tab = 'user') {
+      switchWorkspaceTab(tab);
+      openModal('workspace-modal');
+    }
+
+    function switchWorkspaceTab(tab) {
+      state.activeWorkspaceTab = tab;
+      ['user', 'employer', 'admin'].forEach(t => {
+        const btn = document.getElementById(`ws-tab-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition bg-primaryBlue text-white';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-300 hover:text-white';
+        }
+      });
+
+      const body = document.getElementById('workspace-body');
+      if (tab === 'user') renderUserWorkspace(body);
+      if (tab === 'employer') renderEmployerWorkspace(body);
+      if (tab === 'admin') renderAdminWorkspace(body);
+    }
+
+    // 1. USER DASHBOARD
+    function renderUserWorkspace(container) {
+      const savedJobs = state.jobs.filter(j => state.wishlist.includes(j.id));
+      const cvInfo = state.savedCV || getCVDataObject();
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Profile & CV Card -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="p-5 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-primaryBlue text-[10px] font-bold">NOMZOD PROFILI (DEMO)</span>
+              <h4 class="font-display text-lg font-bold mt-2 mb-3">Shaxsiy ma'lumotlar</h4>
+              <form id="user-profile-edit-form" class="space-y-3 text-xs">
+                <div>
+                  <label class="font-bold block mb-1">Ism-familiya</label>
+                  <input type="text" id="prof-name" value="${state.userProfile.name}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Telefon</label>
+                  <input type="text" id="prof-phone" value="${state.userProfile.phone}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Email</label>
+                  <input type="email" id="prof-email" value="${state.userProfile.email}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-primaryBlue text-white font-bold">Profilni saqlash</button>
+              </form>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+              <h4 class="font-display text-base font-bold mb-2">Mening CV'im</h4>
+              <p class="font-bold text-primaryBlue">${cvInfo.fullname} — ${cvInfo.role}</p>
+              <p class="text-slate-500 mt-1 mb-3">Ko‘nikmalar: ${cvInfo.skills}</p>
+              <button onclick="closeModal('workspace-modal'); document.getElementById('cv-builder-section').scrollIntoView({behavior:'smooth'});" class="w-full py-2 rounded-xl bg-accentGreen text-white font-bold">
+                CV ni tahrirlash / PDF yuklash
+              </button>
+            </div>
+          </div>
+
+          <!-- Applications & Wishlist -->
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <h4 class="font-display text-lg font-bold mb-3">Yuborilgan arizalar (${state.applications.length})</h4>
+              <div class="space-y-2.5">
+                ${state.applications.map(app => {
+                  const statusColor =
+                    app.status === 'Qabul qilindi' ? 'bg-emerald-100 text-emerald-700' :
+                    app.status === 'Intervyuga taklif' ? 'bg-blue-100 text-primaryBlue' :
+                    app.status === 'Rad etildi' ? 'bg-red-100 text-red-600' :
+                    'bg-amber-100 text-amber-800';
+                  return `
+                    <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
+                      <div>
+                        <strong class="text-sm text-darkNavy dark:text-white block">${app.jobTitle}</strong>
+                        <span class="text-slate-500">${app.company} &bull; ${app.date} &bull; ${app.cvSource}</span>
+                      </div>
+                      <span class="px-3 py-1 rounded-full font-bold ${statusColor}">${app.status}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-display text-lg font-bold mb-3">Saqlangan ishlar (${savedJobs.length})</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${savedJobs.length === 0 ? '<p class="text-xs text-slate-500">Saqlangan vakansiyalar hozircha yo‘q.</p>' : savedJobs.map(j => `
+                  <div class="p-3.5 rounded-xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <strong class="block">${j.title}</strong>
+                      <span class="text-slate-500">${j.company}</span>
+                    </div>
+                    <button onclick="closeModal('workspace-modal'); openJobDetail('${j.id}');" class="px-2.5 py-1.5 rounded-lg bg-primaryBlue text-white font-bold">Ko‘rish</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('user-profile-edit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.userProfile.name = document.getElementById('prof-name').value.trim();
+        state.userProfile.phone = document.getElementById('prof-phone').value.trim();
+        state.userProfile.email = document.getElementById('prof-email').value.trim();
+        document.getElementById('auth-btn-label').textContent = state.userProfile.name.split(' ')[0];
+        persistState();
+        showToast('Profil ma’lumotlari saqlandi!', 'success');
+      });
+    }
+
+    // 2. EMPLOYER DASHBOARD (DEMO)
+    function renderEmployerWorkspace(container) {
+      container.innerHTML = `
+        <div class="mb-5 p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-primaryBlue/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span><strong>Ish Beruvchi Kabineti (Frontend Demo Rejim):</strong> Yangi vakansiya qo‘shish, tahrirlash, o‘chirish va nomzodlar holatini boshqarish.</span>
+          <span class="text-primaryBlue font-mono font-bold">API: /api/v1/employer/*</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Post New Demo Vacancy -->
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-display text-lg font-bold mb-3">Yangi demo ish e'loni joylashtirish</h4>
+            <form id="employer-post-job-form" class="space-y-3 text-xs">
+              <div>
+                <label class="font-bold block mb-1">Kompaniya nomi *</label>
+                <input type="text" id="emp-company" required value="UzTech Digital (Demo)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Lavozim nomi *</label>
+                <input type="text" id="emp-title" required placeholder="Masalan: Middle React / JS Developer" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-1">Kategoriya</label>
+                  <select id="emp-category" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    ${CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Shahar</label>
+                  <select id="emp-city" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <option value="Toshkent">Toshkent</option>
+                    <option value="Samarqand">Samarqand</option>
+                    <option value="Buxoro">Buxoro</option>
+                    <option value="Andijon">Andijon</option>
+                    <option value="Namangan">Namangan</option>
+                    <option value="Farg‘ona">Farg‘ona</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-1">Min maosh (so‘m)</label>
+                  <input type="number" id="emp-sal-min" required value="9000000" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Max maosh (so‘m)</label>
+                  <input type="number" id="emp-sal-max" required value="14000000" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-1">Ish turi</label>
+                  <select id="emp-type" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <option value="To‘liq stavka">To‘liq stavka</option>
+                    <option value="Masofaviy">Masofaviy</option>
+                    <option value="Gibrid">Gibrid</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Tajriba</label>
+                  <select id="emp-exp" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2">
+                    <option value="Tajribasiz">Tajribasiz</option>
+                    <option value="1–3 yil" selected>1–3 yil</option>
+                    <option value="3–5 yil">3–5 yil</option>
+                    <option value="5+ yil">5+ yil</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-accentGreen hover:bg-green-700 text-white font-bold">
+                + Demo vakansiyani e'lon qilish
+              </button>
+            </form>
+          </div>
+
+          <!-- Manage Posted Jobs & Candidate Applications -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h4 class="font-display text-lg font-bold mb-3">Nomzodlar arizalari (${state.applications.length})</h4>
+              <div class="space-y-2.5 max-h-56 overflow-y-auto">
+                ${state.applications.map(app => `
+                  <div class="p-3.5 rounded-xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div>
+                      <strong>${app.applicantName}</strong> (${app.phone})
+                      <span class="block text-primaryBlue font-semibold">${app.jobTitle}</span>
+                      <span class="text-slate-500 text-[11px]">${app.cvSource}</span>
+                    </div>
+                    <select onchange="updateApplicationStatus('${app.id}', this.value)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-1.5 font-bold">
+                      <option value="Ko‘rib chiqilmoqda" ${app.status === 'Ko‘rib chiqilmoqda' ? 'selected' : ''}>Ko‘rib chiqilmoqda</option>
+                      <option value="Intervyuga taklif" ${app.status === 'Intervyuga taklif' ? 'selected' : ''}>Intervyuga taklif</option>
+                      <option value="Qabul qilindi" ${app.status === 'Qabul qilindi' ? 'selected' : ''}>Qabul qilindi</option>
+                      <option value="Rad etildi" ${app.status === 'Rad etildi' ? 'selected' : ''}>Rad etildi</option>
+                    </select>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-display text-lg font-bold mb-3">Mavjud vakansiyalarni boshqarish (${state.jobs.length})</h4>
+              <div class="space-y-2 max-h-56 overflow-y-auto">
+                ${state.jobs.slice(0, 8).map(j => `
+                  <div class="p-3 rounded-xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <strong class="block">${j.title}</strong>
+                      <span class="text-slate-500">${j.company} &bull; ${formatSalaryRange(j.salaryMin, j.salaryMax)}</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                      <button onclick="quickEditJobSalary('${j.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950 text-primaryBlue font-bold">Tahrirlash</button>
+                      <button onclick="deleteDemoJob('${j.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950 text-red-600 font-bold">O‘chirish</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('employer-post-job-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('emp-title').value.trim();
+        const company = document.getElementById('emp-company').value.trim();
+        const type = document.getElementById('emp-type').value;
+
+        const newJob = {
+          id: 'job-' + Date.now(),
+          title,
+          company: company.includes('(Demo)') ? company : `${company} (Demo)`,
+          logoText: company.substring(0, 2).toUpperCase(),
+          logoColor: '#2563EB',
+          category: document.getElementById('emp-category').value,
+          city: document.getElementById('emp-city').value,
+          salaryMin: parseInt(document.getElementById('emp-sal-min').value, 10) || 8000000,
+          salaryMax: parseInt(document.getElementById('emp-sal-max').value, 10) || 12000000,
+          type,
+          remote: type === 'Masofaviy',
+          experience: document.getElementById('emp-exp').value,
+          date: 'Hozirgina',
+          schedule: 'Dushanba – Juma, 09:00 – 18:00',
+          address: 'Toshkent sh. (Ish beruvchi demo manzili)',
+          tasks: ['Loyiha vazifalarini o‘z vaqtida va sifatli bajarish', 'Jamoa bilan samarali hamkorlik'],
+          requirements: ['Soha bo‘yicha amaliy bilim va mas’uliyat']
+        };
+
+        state.jobs.unshift(newJob);
+        persistState();
+        renderCategories();
+        renderJobs();
+        renderEmployerWorkspace(container);
+        showToast('Yangi demo vakansiya katalogga qo‘shildi!', 'success');
+      });
+    }
+
+    function updateApplicationStatus(appId, newStatus) {
+      const app = state.applications.find(a => a.id === appId);
+      if (app) {
+        app.status = newStatus;
+        addNotification(`${app.applicantName} arizasi holati "${newStatus}" ga o‘zgartirildi.`);
+        persistState();
+        showToast(`Ariza holati yangilandi: ${newStatus}`, 'success');
+      }
+    }
+
+    function quickEditJobSalary(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      job.salaryMax += 2000000;
+      job.date = 'Tahrirlandi';
+      persistState();
+      renderJobs();
+      switchWorkspaceTab('employer');
+      showToast(`"${job.title}" maksimal maoshi +2 mln so‘mga oshirildi!`, 'success');
+    }
+
+    function deleteDemoJob(jobId) {
+      state.jobs = state.jobs.filter(j => j.id !== jobId);
+      persistState();
+      renderCategories();
+      renderJobs();
+      switchWorkspaceTab(state.activeWorkspaceTab);
+      showToast('Demo vakansiya o‘chirildi', 'info');
+    }
+
+    // 3. ADMIN DEMO PANEL
+    function renderAdminWorkspace(container) {
+      container.innerHTML = `
+        <div class="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/60 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+          <strong>Xavfsizlik eslatmasi (Admin Demo Interfeys):</strong> Ushbu panel frontend boshqaruv interfeysini namoyish etadi. Haqiqiy loyihada foydalanuvchi huquqlari (RBAC), JWT autentifikatsiya va ma'lumotlar bazasi xavfsizligi backend server orqali amalga oshiriladi.
+        </div>
+
+        <!-- Platform Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-xs text-slate-500">Demo foydalanuvchilar</span>
+            <strong class="font-display text-2xl font-extrabold text-darkNavy dark:text-white block mt-1">1,420</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-xs text-slate-500">Demo kompaniyalar</span>
+            <strong class="font-display text-2xl font-extrabold text-primaryBlue block mt-1">${DEMO_COMPANIES.length}</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-xs text-slate-500">Faol demo e'lonlar</span>
+            <strong class="font-display text-2xl font-extrabold text-accentGreen block mt-1">${state.jobs.length}</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-surfaceLight dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-xs text-slate-500">Jami arizalar</span>
+            <strong class="font-display text-2xl font-extrabold text-darkNavy dark:text-white block mt-1">${state.applications.length}</strong>
+          </div>
+        </div>
+
+        <!-- Moderation Table -->
+        <h4 class="font-display text-lg font-bold mb-3">Ish e'lonlari moderatsiyasi</h4>
+        <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-2xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-surfaceLight dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th class="p-3">Vakansiya</th>
+                <th class="p-3">Kompaniya</th>
+                <th class="p-3">Shahar</th>
+                <th class="p-3">Holat</th>
+                <th class="p-3">Moderatsiya</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${state.jobs.slice(0, 10).map(j => `
+                <tr>
+                  <td class="p-3 font-bold">${j.title}</td>
+                  <td class="p-3">${j.company}</td>
+                  <td class="p-3">${j.city}</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">Tasdiqlangan</span></td>
+                  <td class="p-3">
+                    <button onclick="deleteDemoJob('${j.id}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 font-bold hover:bg-red-600 hover:text-white transition">O‘chirish</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* =================================================================
+       H. NOTIFICATIONS, SEARCH SUGGESTIONS, MODALS & TOASTS
+    ================================================================= */
+    function addNotification(text) {
+      state.notifications.unshift({
+        id: Date.now(),
+        text,
+        time: 'Hozirgina',
+        unread: true
+      });
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notif-list');
+      const badge = document.getElementById('notif-badge');
+      const unreadCount = state.notifications.filter(n => n.unread).length;
+
+      badge.textContent = unreadCount;
+      badge.classList.toggle('hidden', unreadCount === 0);
+
+      if (state.notifications.length === 0) {
+        list.innerHTML = '<p class="text-slate-400 py-3 text-center">Yangi bildirishnomalar yo‘q</p>';
+        return;
+      }
+
+      list.innerHTML = state.notifications.map(n => `
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700">
+          <p class="text-darkNavy dark:text-slate-200">${n.text}</p>
+          <span class="text-[10px] text-slate-400">${n.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function quickHeroSearch(word) {
+      document.getElementById('hero-keyword-input').value = word;
+      applyHeroSearch();
+    }
+
+    function applyHeroSearch() {
+      state.filters.keyword = document.getElementById('hero-keyword-input').value;
+      state.filters.city = document.getElementById('hero-city-select').value;
+      state.filters.jobType = document.getElementById('hero-type-select').value;
+
+      document.getElementById('filter-keyword').value = state.filters.keyword;
+      document.getElementById('filter-city').value = state.filters.city;
+      state.currentPage = 1;
+
+      renderJobs();
+      document.getElementById('jobs-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'success' ? 'border-accentGreen' : 'border-primaryBlue';
+
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl bg-white dark:bg-slate-900 border-l-4 ${borderClass} shadow-2xl text-xs font-semibold text-darkNavy dark:text-white transform translate-y-3 opacity-0 transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-3', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-3', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    /* =================================================================
+       I. INITIALIZATION & EVENT BINDINGS
+    ================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderCompanies();
+      renderJobs();
+      renderNotifications();
+      document.getElementById('compare-count-badge').textContent = state.compare.length;
+
+      // Load saved CV if available
+      if (state.savedCV) {
+        document.getElementById('cv-fullname').value = state.savedCV.fullname;
+        document.getElementById('cv-role').value = state.savedCV.role;
+        document.getElementById('cv-phone').value = state.savedCV.phone;
+        document.getElementById('cv-email').value = state.savedCV.email;
+        document.getElementById('cv-summary').value = state.savedCV.summary;
+        document.getElementById('cv-experience').value = state.savedCV.experience;
+        document.getElementById('cv-education').value = state.savedCV.education;
+        document.getElementById('cv-skills').value = state.savedCV.skills;
+        document.getElementById('cv-languages').value = state.savedCV.languages;
+      }
+      updateCVPreview();
+
+      // Bind live CV inputs
+      ['cv-fullname', 'cv-role', 'cv-phone', 'cv-email', 'cv-summary', 'cv-experience', 'cv-education', 'cv-skills', 'cv-languages']
+        .forEach(id => document.getElementById(id).addEventListener('input', updateCVPreview));
+
+      // Hero Search & Autocomplete Suggestions
+      const heroInput = document.getElementById('hero-keyword-input');
+      const suggBox = document.getElementById('hero-suggestions');
+
+      heroInput.addEventListener('input', (e) => {
+        const val = e.target.value.toLowerCase().trim();
+        if (!val) {
+          suggBox.classList.add('hidden');
+          return;
+        }
+        const matches = state.jobs.filter(j => j.title.toLowerCase().includes(val)).slice(0, 5);
+        if (matches.length === 0) {
+          suggBox.classList.add('hidden');
+          return;
+        }
+        suggBox.innerHTML = matches.map(m => `
+          <button type="button" onclick="quickHeroSearch('${m.title.replace(/'/g, "\\'")}'); document.getElementById('hero-suggestions').classList.add('hidden');" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 dark:hover:bg-slate-700 border-b border-slate-100 dark:border-slate-700 last:border-0">
+            <strong class="block text-darkNavy dark:text-white">${m.title}</strong>
+            <span class="text-[10px] text-slate-400">${m.company} &bull; ${m.city}</span>
+          </button>
+        `).join('');
+        suggBox.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!heroInput.contains(e.target) && !suggBox.contains(e.target)) {
+          suggBox.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('hero-search-btn').addEventListener('click', applyHeroSearch);
+
+      // Sidebar Smart Filters
+      document.getElementById('filter-keyword').addEventListener('input', (e) => {
+        state.filters.keyword = e.target.value;
+        state.currentPage = 1;
+        renderJobs();
+      });
+
+      document.getElementById('filter-category').addEventListener('change', (e) => {
+        state.filters.category = e.target.value;
+        state.currentPage = 1;
+        renderCategories();
+        renderJobs();
+      });
+
+      document.getElementById('filter-city').addEventListener('change', (e) => {
+        state.filters.city = e.target.value;
+        state.currentPage = 1;
+        renderJobs();
+      });
+
+      document.getElementById('filter-salary').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.filters.minSalary = val;
+        document.getElementById('filter-salary-label').textContent = `${formatUZS(val)} so‘m`;
+        state.currentPage = 1;
+        renderJobs();
+      });
+
+      document.getElementById('filter-remote').addEventListener('change', (e) => {
+        state.filters.remoteOnly = e.target.checked;
+        state.currentPage = 1;
+        renderJobs();
+      });
+
+      document.querySelectorAll('input[name="exp-filter"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          state.filters.experience = e.target.value;
+          state.currentPage = 1;
+          renderJobs();
+        });
+      });
+
+      document.getElementById('sort-jobs-select').addEventListener('change', (e) => {
+        state.filters.sortBy = e.target.value;
+        renderJobs();
+      });
+
+      // Theme Toggle
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('theme-moon').classList.toggle('hidden', isDark);
+        document.getElementById('theme-sun').classList.toggle('hidden', !isDark);
+      });
+
+      // Notifications Dropdown
+      document.getElementById('notif-btn').addEventListener('click', () => {
+        document.getElementById('notif-dropdown').classList.toggle('hidden');
+        state.notifications.forEach(n => n.unread = false);
+        renderNotifications();
+        persistState();
+      });
+
+      document.getElementById('clear-notifs-btn').addEventListener('click', () => {
+        state.notifications = [];
+        renderNotifications();
+        persistState();
+      });
+
+      // Compare, Auth & Mobile Drawer
+      document.getElementById('open-compare-btn').addEventListener('click', openCompareModal);
+      document.getElementById('open-auth-btn').addEventListener('click', () => openModal('auth-modal'));
+      document.getElementById('open-mobile-drawer').addEventListener('click', () => openModal('mobile-drawer-backdrop'));
+
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const role = document.getElementById('auth-role').value;
+        const name = document.getElementById('auth-name').value.trim();
+        const email = document.getElementById('auth-email').value.trim();
+
+        state.userProfile = { ...state.userProfile, name, email, role };
+        document.getElementById('auth-btn-label').textContent = name.split(' ')[0];
+        persistState();
+        closeModal('auth-modal');
+        showToast(`Xush kelibsiz, ${name}!`, 'success');
+        openWorkspaceModal(role);
+      });
+    });
+  </script>
+</body>
+</html>
